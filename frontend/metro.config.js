@@ -1,23 +1,18 @@
 const { getDefaultConfig } = require("expo/metro-config");
 
-module.exports = (() => {
-  const config = getDefaultConfig(__dirname);
+const config = getDefaultConfig(__dirname);
 
-  const { transformer, resolver } = config;
+const { transformer, resolver } = config;
 
-  config.transformer = {
-    ...transformer,
-    // This line tells Metro to use the SVG transformer
-    babelTransformerPath: require.resolve("react-native-svg-transformer"),
-  };
+config.transformer = {
+  ...transformer,
+  babelTransformerPath: require.resolve("react-native-svg-transformer/expo"),
+};
 
-  config.resolver = {
-    ...resolver,
-    // Remove 'svg' from assetExts so it's not treated as a static file
-    assetExts: resolver.assetExts.filter((ext) => ext !== "svg"),
-    // Add 'svg' to sourceExts so it can be imported as a component
-    sourceExts: [...resolver.sourceExts, "svg"],
-  };
+config.resolver = {
+  ...resolver,
+  assetExts: resolver.assetExts.filter((ext) => ext !== "svg"),
+  sourceExts: [...resolver.sourceExts, "svg"],
+};
 
-  return config;
-})();
+module.exports = config;

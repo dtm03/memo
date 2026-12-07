@@ -1,3 +1,4 @@
+import "react-native-gesture-handler";
 import React, { useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
@@ -60,7 +61,7 @@ const App = () => {
             initialRouteName="Menu"
             screenOptions={{ headerShown: false }}
           >
-            <Stack.Screen name="Main" component={Menu} />
+            <Stack.Screen name="Menu" component={Menu} />
             <Stack.Screen name="Memo" component={MemoDetail} />
             <Stack.Screen name="Collection" component={Collection} />
             <Stack.Screen name="Inspiration" component={Inspiration} />

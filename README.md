@@ -2,9 +2,31 @@
 
 Mobile app (Expo / React Native) with a Spring Boot backend for saving quotes and linking them to books, movies, music, and other media. Media metadata comes from the public iTunes Search API.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/inspiration-feed.png" width="240" alt="Inspiration tab with quote cards" />
+      <br />
+      <sub><b>Inspiration</b> — discover quotes from others and save them to your collection.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/add-memo.png" width="240" alt="Add memo screen with media search" />
+      <br />
+      <sub><b>Add memo</b> — write a quote and attach it to a book, film, or track from search.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/memo-detail.png" width="240" alt="Memo detail with quote and source" />
+      <br />
+      <sub><b>Memo detail</b> — read the full quote, see the author, edit, or delete.</sub>
+    </td>
+  </tr>
+</table>
+
 ## Stack
 
-- **Frontend:** Expo 54, React Native, React Navigation
+- **Frontend:** Expo 58, React Native, React Navigation
 - **Backend:** Spring Boot, JPA, H2 (local dev)
 
 ## Local setup
@@ -33,12 +55,6 @@ npx expo start -c
 
 Changing `.env` or the server URL requires **restarting** Expo (not just reloading the app). Use `npx expo start -c` after network or env changes.
 
-## Making the repo public
-
-This project has no paid API keys in source. Keep real URLs in `frontend/.env` (gitignored); commit only `.env.example`. Do not commit `node_modules/`, `backend/target/`, or `.expo/`.
-
 ## License
 
-[Personal / non-commercial use](LICENSE) — you may view, learn from, and run this for yourself, education, and portfolio-style demos. **Commercial use** (including building or running a business on this code) requires **written permission** from [@dtm03](https://github.com/dtm03).
-
-This is not OSI “open source” (MIT/Apache-style); it is **source-available** with those restrictions.
+Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (`PolyForm-Noncommercial-1.0.0`). You may use, study, and share the code for **noncommercial** purposes (personal, educational, hobby, and similar). **Commercial use** is not permitted under this license; contact [@dtm03](https://github.com/dtm03) if you want a separate commercial license.

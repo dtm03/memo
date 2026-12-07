@@ -14,8 +14,11 @@ const Inspiration = () => {
     const fetchMemos = async () => {
         try {
             const response = await axios.get(`${serverURL}memo`);
-            const filteredMemos = await response.data.filter(memo => memo.owner.userId !== userId && memo.user.userId !== userId);
-            setMemos(response.data || []);
+            const filteredMemos = (response.data || []).filter(
+                (memo) =>
+                    memo.owner?.userId !== userId && memo.user?.userId !== userId,
+            );
+            setMemos(filteredMemos);
         } catch (error) {
             console.error("Error fetching memos in Inspiration:", error);
         }
